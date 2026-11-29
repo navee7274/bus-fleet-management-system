@@ -1,0 +1,99 @@
+.settings {
+  min-height: 100vh;
+  background: #f5f6f8;
+}
+
+.settings-main {
+  margin-left: 240px;
+  min-height: 100vh;
+}
+
+.settings-content {
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Header */
+
+.settings-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.settings-header h1 {
+  font-size: 28px;
+  margin-bottom: 5px;
+}
+
+.settings-header p {
+  color: #777;
+}
+
+/* Sections */
+
+.settings-section-header {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.settings-section-header p {
+  color: #888;
+  font-size: 13px;
+}
+
+.settings-section-header h2 {
+  font-size: 18px;
+}
+
+.settings-section {
+  background: white;
+  padding: 22px;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.settings-section-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.settings .form-group {
+  margin-bottom: 0;
+}
+
+.settings-submition {
+  display: flex;
+  gap: 30px;
+}
+
+.settings-submition p {
+  display: none;
+  margin-right: auto;
+}
+
+.settings-submition p.error {
+  width: auto;
+  color: rgb(255, 0, 0);
+  display: flex;
+  align-items: center;
+}
+
+.settings-submition p.success {
+  width: auto;
+  color: rgb(0, 99, 8);
+  display: flex;
+  align-items: center;
+}
+
+.settings-submition Button {
+  width: 100px;
+  margin-left: auto;
+}
