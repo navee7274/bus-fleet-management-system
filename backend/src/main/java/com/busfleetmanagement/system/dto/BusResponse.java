@@ -11,6 +11,7 @@ public class BusResponse {
     private Integer capacity;
     private String notes;
     private boolean active;
+    private BigDecimal costMultiplier;
 
     public BusResponse() {
     }
@@ -64,4 +65,8 @@ public class BusResponse {
     public void setActive(boolean active) {
         this.active = active;
     }
+
+    public BigDecimal getCostMultiplier() {return costMultiplier;}
+
+    public void setCostMultiplier(BigDecimal costMultiplier) {this.costMultiplier = costMultiplier;}
 }

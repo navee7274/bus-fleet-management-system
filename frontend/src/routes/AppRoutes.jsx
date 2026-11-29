@@ -52,6 +52,7 @@ import ExpenseDetails from "../pages/expense/ExpenseDetails";
 import ExpenseForm from "../pages/expense/ExpenseForm";
 import ReportLayout from "../components/ReportLayout";
 import ReportList from "../pages/report/ReportList";
+import Settings from "../pages/owner/Settings";
 
 function AppRoutes() {
   return (
@@ -68,6 +69,7 @@ function AppRoutes() {
 
         <Route element={<ProtectedRoute />}>
           <Route path="/dashboard" element={<Dashboard />} />
+          <Route path="/settings" element={<Settings />} />
 
           <Route element={<BookingLayout />}>
             <Route path="/bookings" element={<BookingList />} />

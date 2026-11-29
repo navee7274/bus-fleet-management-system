@@ -48,6 +48,9 @@ public class Booking {
     @Column(name = "PassengerCount", nullable = false)
     private int PassengerCount;
 
+    @Column(name = "DistanceKM", nullable = false)
+    private int DistanceKM;
+
     @ManyToOne
     @JoinColumn(name = "BRegistrationNo", referencedColumnName = "BRegistrationNo")
     private Bus bus;
@@ -56,14 +59,14 @@ public class Booking {
     @JoinColumn(name = "DriverID", referencedColumnName = "DriverID")
     private Driver driver;
 
-    @Column(name = "EstimatedCost")
+    @Column(name = "EstimatedCost",  nullable = false)
     private BigDecimal EstimatedCost;
 
     @Column(name = "FinalPrice")
     private BigDecimal FinalPrice;
 
     @Column(name = "AdvanceAmount")
-    private BigDecimal AdvanceAmount = BigDecimal.valueOf(8000.00);
+    private BigDecimal AdvanceAmount;
 
     @Enumerated(EnumType.STRING)
     @Column(name = "BookingStatus", nullable = false, length = 30)
@@ -82,10 +85,6 @@ public class Booking {
 
         if (Status == null) {
             Status = BookingStatus.PENDING;
-        }
-
-        if (AdvanceAmount == null) {
-            AdvanceAmount = BigDecimal.valueOf(8000.00);
         }
     }
 
@@ -248,5 +247,13 @@ public class Booking {
 
     public void setAdvanceAmount(BigDecimal advanceAmount) {
         AdvanceAmount = advanceAmount;
+    }
+
+    public int getDistanceKM() {
+        return DistanceKM;
+    }
+
+    public void setDistanceKM(int distanceKM) {
+        DistanceKM = distanceKM;
     }
 }

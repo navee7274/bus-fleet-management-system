@@ -8,9 +8,8 @@ import com.busfleetmanagement.system.exception.ResourceNotFoundException;
 import com.busfleetmanagement.system.repository.BookingRepository;
 import com.busfleetmanagement.system.repository.BusRepository;
 import com.busfleetmanagement.system.repository.DriverRepository;
-import com.busfleetmanagement.system.repository.PaymentRepository;
-import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
@@ -36,6 +35,17 @@ public class BookingService {
         this.driverRepository = driverRepository;
         this.paymentService = paymentService;
         this.journeyService = journeyService;
+    }
+
+    public Booking validateTrackingRequest(Integer bookingId, String bookingContactNumber) {
+        Booking existingBooking = bookingRepository.findById(bookingId)
+                .orElseThrow(() -> new BadRequestException("Booking ID or Phone number is invalid"));
+
+        if (!existingBooking.getCustomerContactPhone().equals(bookingContactNumber)) {
+            throw new BadRequestException("Booking ID or Phone number is invalid");
+        }
+
+        return existingBooking;
     }
 
     // VALIDATE PHONE NUMBER
@@ -76,6 +86,7 @@ public class BookingService {
     //////////////////////////////////////////////////////////////
 
     // CREATE BOOKING
+    @Transactional
     public Booking createBooking(Booking booking){
         // VALIDATING CUSTOMER DETAILS
         validateAll(booking);

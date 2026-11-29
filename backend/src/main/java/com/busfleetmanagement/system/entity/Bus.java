@@ -29,6 +29,12 @@ public class Bus {
     @Column(name = "BActive", nullable = false)
     private boolean active;
 
+    @Column(name = "BCostMultiplier", nullable = false)
+    private BigDecimal costMultiplier;
+
+    @Column(name = "BLastOdometerReading")
+    private Integer lastOdometerReading;
+
     public Bus() {
     }
 
@@ -62,5 +68,11 @@ public class Bus {
 
     public void setActive(boolean active) {this.active = active;}
 
+    public BigDecimal getCostMultiplier() {return costMultiplier;}
 
+    public void setCostMultiplier(BigDecimal costMultiplier) {this.costMultiplier = costMultiplier;}
+
+    public Integer getLastOdometerReading() {return lastOdometerReading;}
+
+    public void setLastOdometerReading(Integer lastOdometerReading) {this.lastOdometerReading = lastOdometerReading;}
 }

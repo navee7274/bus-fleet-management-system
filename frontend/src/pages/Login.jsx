@@ -57,6 +57,7 @@ function Login() {
               id="username"
               type="text"
               placeholder="Enter your username"
+              autoComplete="username"
               value={username}
               onChange={(event) => setUsername(event.target.value)}
               required
@@ -69,6 +70,7 @@ function Login() {
               id="password"
               type="password"
               placeholder="Enter your password"
+              autoComplete="current-password"
               value={password}
               onChange={(event) => setPassword(event.target.value)}
               required
@@ -78,7 +80,7 @@ function Login() {
           {error && <p className="login-error">{error}</p>}
 
           <button type="submit" className="login-button">
-            Sign In
+            LOG IN
           </button>
         </form>
       </div>

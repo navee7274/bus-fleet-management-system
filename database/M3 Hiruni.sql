@@ -9,7 +9,13 @@ CREATE TABLE Owner (
 );
 Describe Owner;
 
-INSERT INTO Owner VALUES(1, "admin", 1234, "CCC", "1000202002");
+SELECT * FROM Owner;
+
+DELETE FROM Owner WHERE OwnerID = 1;
+
+/* $argon2id$v=19$m=16384,t=2,p=1$S1FE/6r2CrKx4SpeZ6NcbQ$jC/ZLc3C7lxe0mxb6rdu8Sk/qCvyjVcZamGsxEMO+wI */
+
+INSERT INTO Owner VALUES(1, "admin", "$argon2id$v=19$m=16384,t=2,p=1$S1FE/6r2CrKx4SpeZ6NcbQ$jC/ZLc3C7lxe0mxb6rdu8Sk/qCvyjVcZamGsxEMO+wI", "Tharusha",  "001");
 
 CREATE TABLE ExpenceLog(
 ExpenceID INT AUTO_INCREMENT PRIMARY KEY,

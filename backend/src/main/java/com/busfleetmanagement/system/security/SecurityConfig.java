@@ -35,25 +35,30 @@ public class SecurityConfig {
                 )
 
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/api/auth/login",
-                                "/api/auth/logout").permitAll()
+                        .requestMatchers(
+                                "/api/auth/login",
+                                "/api/auth/logout")
+                        .permitAll()
+
                         .requestMatchers(
                                 HttpMethod.POST,
-                                "/api/availability/buses",
-                                "/api/availability/drivers",
-                                "/api/bookings"
+                                "/api/bookings/customer/**"
                         ).permitAll()
 
                         .requestMatchers(
                                 HttpMethod.GET,
-                                "/api/bookings/*",
-                                "/api/payments/*",
-                                "/api/payments/*/paymentmethod"
+                                "/api/bookings/customer/**"
                         ).permitAll()
 
                         .requestMatchers(
                                 HttpMethod.POST,
                                 "/api/payments/notify"
+                        ).permitAll()
+
+                        .requestMatchers(
+                                HttpMethod.GET,
+                                "/api/payments/*",
+                                "/api/payments/*/paymentmethod"
                         ).permitAll()
 
                         .requestMatchers(

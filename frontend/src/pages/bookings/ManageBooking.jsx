@@ -152,6 +152,24 @@ function ManageBooking() {
           </strong>
         </div>
       </div>
+
+      <div className="booking-details-card grid-four">
+        <div className="booking-detail-item">
+          <span>Bus</span>
+          <strong>{booking.busRegistrationNo}</strong>
+        </div>
+
+        <div className="booking-detail-item">
+          <span>Distance</span>
+          <strong>{booking.distanceKM} KM</strong>
+        </div>
+
+        <div className="booking-detail-item">
+          <span>Passengers</span>
+          <strong>{booking.passengerCount}</strong>
+        </div>
+      </div>
+
       <h3>Pricing</h3>
       <div className="booking-details-card grid-four">
         <div className="booking-detail-item">

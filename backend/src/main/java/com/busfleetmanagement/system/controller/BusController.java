@@ -33,14 +33,13 @@ public class BusController {
         response.setCapacity(bus.getCapacity());
         response.setNotes(bus.getNotes());
         response.setActive(bus.isActive());
+        response.setCostMultiplier(bus.getCostMultiplier());
 
         return response;
     }
 
     // CONVERT BUS REQUEST TO BUS ENTITY
     private Bus toEntity(BusRequest request) {
-
-        System.out.println("bus toEntity....");
         Bus bus = new Bus();
 
         bus.setBusRegistrationNo(request.getBusRegistrationNo());
@@ -49,6 +48,7 @@ public class BusController {
         bus.setCapacity(request.getCapacity());
         bus.setNotes(request.getNotes());
         bus.setActive(request.isActive());
+        bus.setCostMultiplier(request.getCostMultiplier());
 
         return bus;
     }
@@ -57,10 +57,6 @@ public class BusController {
     @PostMapping
     public ResponseEntity<BusResponse> createBus(
             @RequestBody BusRequest request) {
-
-        System.out.println("REQUEST RECEIVED");
-        System.out.println(request.getBusRegistrationNo());
-
 
         Bus bus = toEntity(request);
 
@@ -102,8 +98,6 @@ public class BusController {
 
         Bus bus = toEntity(request);
 
-        System.out.println("bus update requested....");
-
         Bus updatedBus = busService.updateBus(busRegistrationNo, bus);
 
         return ResponseEntity.ok(toResponse(updatedBus));
@@ -113,8 +107,6 @@ public class BusController {
     @PutMapping("/{BRegistrationNo}/deactivate")
     public ResponseEntity<BusResponse> deactivateBus(
             @PathVariable String BRegistrationNo) {
-
-        System.out.println("bus deactivation requested for " + BRegistrationNo + " ....");
 
         Bus bus = busService.deactivateBus(BRegistrationNo);
 

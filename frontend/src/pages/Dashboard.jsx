@@ -24,11 +24,9 @@ function Dashboard() {
         setError("");
 
         const result = await dashboardService.getSummary();
-        console.log("Dashboard API response:", result);
 
         setData(result);
       } catch (error) {
-        console.error("Dashboard loading error:", error);
         setError("Failed to load dashboard data.");
       } finally {
         setLoading(false);
@@ -57,7 +55,6 @@ function Dashboard() {
   if (error) {
     return <p>{error}</p>;
   }
-  console.log(data);
 
   return (
     <div className="dashboard">
@@ -71,16 +68,10 @@ function Dashboard() {
           <div className="dashboard-header">
             <div>
               <h1>Dashboard</h1>
-              <p>Welcome back, {user?.username || "Admin"} 👋</p>
             </div>
 
             <div className="dashboard-date">
-              {new Date().toLocaleDateString("en-GB", {
-                weekday: "long",
-                day: "numeric",
-                month: "long",
-                year: "numeric",
-              })}
+              <p>Welcome back, {user?.name || "Admin"}!</p>
             </div>
           </div>
 

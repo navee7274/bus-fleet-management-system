@@ -9,6 +9,9 @@ import "../../styles/LandingPage.css";
 import Navbar from "../../components/CustomerNavBar";
 import Footer from "../../components/CustomerFooter";
 
+import passengerIcon from "../../assets/passenger.png";
+import costIcon from "../../assets/cost.png";
+
 function CustomerBooking() {
   const navigate = useNavigate();
 
@@ -25,7 +28,9 @@ function CustomerBooking() {
 
     startLocation: "",
     destination: "",
-    passengerCount: 1,
+    distance: undefined,
+    passengerCount: undefined,
+    estimatedCost: undefined,
 
     busRegistrationNo: "",
   });
@@ -82,12 +87,7 @@ function CustomerBooking() {
       return;
     }
 
-    if (step === 3 && !form.busRegistrationNo) {
-      setError("Please select a bus before continuing.");
-      return;
-    }
-
-    setStep((prev) => Math.min(prev + 1, 4));
+    setStep((prev) => Math.min(prev + 1, 3));
   };
 
   const prevStep = () => {
@@ -144,6 +144,11 @@ function CustomerBooking() {
       return;
     }
 
+    if (!form.distance) {
+      setError("Please enter distance of the journey.");
+      return;
+    }
+
     const start = new Date(form.startDateTime);
     const end = new Date(form.endDateTime);
 
@@ -163,9 +168,15 @@ function CustomerBooking() {
     }
 
     const passengers = Number(form.passengerCount);
+    const distance = Number(form.distance);
 
     if (!Number.isInteger(passengers) || passengers < 1) {
       setError("Passenger count must be a positive whole number.");
+      return;
+    }
+
+    if (!Number.isInteger(distance) || distance < 0) {
+      setError("Please enter a valid distance in kilometers.");
       return;
     }
 
@@ -177,13 +188,12 @@ function CustomerBooking() {
         startDateTime: form.startDateTime,
         endDateTime: form.endDateTime,
         passengerCount: Number(form.passengerCount),
+        distance: Number(form.distance),
       };
 
       console.log("Availability request:", availabilityRequest);
 
       const response = await bookingService.getAvailableBuses(availabilityRequest);
-
-      console.log("Available buses:", response.data);
 
       setAvailableBuses(response.data);
 
@@ -191,9 +201,7 @@ function CustomerBooking() {
         setError("No buses are available for the selected time.");
       }
     } catch (err) {
-      console.error("Availability error:", err);
-
-      setError(err.response?.data || err.response?.data?.message || "Failed to check bus availability.");
+      setError(err.response?.data?.message || "Failed to check bus availability.");
     } finally {
       setChecking(false);
     }
@@ -206,9 +214,6 @@ function CustomerBooking() {
   const selectBus = (bus) => {
     // Get the registration number from the returned Bus object
     const registrationNo = bus.bRegistrationNo ?? bus.BRegistrationNo ?? bus.busRegistrationNo;
-
-    console.log("Selected bus:", bus);
-    console.log("Selected registration:", registrationNo);
 
     if (!registrationNo) {
       setError("Could not identify the selected bus.");
@@ -236,15 +241,15 @@ function CustomerBooking() {
   // -----------------------------------------
 
   const calculateEstimatedCost = () => {
-    if (!form.busRegistrationNo) {
+    const selectedBus = availableBuses.find((bus) => getRegistrationNo(bus) === form.busRegistrationNo);
+
+    if (!selectedBus) {
       return 0;
     }
 
-    // Temporary calculation
-    const basePrice = 5000;
-    const passengerCost = Number(form.passengerCount) * 500;
+    const finalEstimatedCost = Number(selectedBus.costForPlainRoutes);
 
-    return basePrice + passengerCost;
+    return finalEstimatedCost;
   };
 
   // -----------------------------------------
@@ -297,6 +302,11 @@ function CustomerBooking() {
       return;
     }
 
+    if (!Number.isInteger(Number(form.distance)) || Number(form.distance) < 0) {
+      setError("Enter a valid distance in kilometers.");
+      return;
+    }
+
     try {
       setSubmitting(true);
 
@@ -314,12 +324,13 @@ function CustomerBooking() {
         startLocation: form.startLocation,
         destination: form.destination,
 
+        distanceKM: Number(form.distance),
         passengerCount: Number(form.passengerCount),
 
         busRegistrationNo: form.busRegistrationNo,
-      };
 
-      console.log("Sending booking:", bookingData);
+        estimatedCost: Number(calculateEstimatedCost()).toFixed(2),
+      };
 
       const response = await bookingService.createBooking(bookingData);
       const bookingResponse = response?.data?.booking ?? response?.data?.data ?? response?.data;
@@ -337,8 +348,6 @@ function CustomerBooking() {
         busRegistrationNo: "",
       }));
     } catch (err) {
-      console.error("Booking error:", err);
-
       setError(err.response?.data || err.response?.data?.message || "Failed to submit booking.");
     } finally {
       setSubmitting(false);
@@ -362,16 +371,16 @@ function CustomerBooking() {
           </div>
           {/* BOOKING PROGRESS */}
 
-          <p>Step {step} of 4</p>
+          <p>Step {step} of 3</p>
         </div>
 
         <div className="booking-progress">
-          <div className="booking-progress-fill" style={{ width: `${(step / 4) * 100}%` }} />
+          <div className="booking-progress-fill" style={{ width: `${(step / 3) * 100}%` }} />
         </div>
 
         {/* ERROR */}
 
-        {error && <div className="booking-error">{typeof error === "string" ? error : "Something went wrong."}</div>}
+        {error && <div className="booking-error">{typeof error === "string" ? error : "Something went wrong." + error}</div>}
 
         {/* SUCCESS */}
 
@@ -461,22 +470,37 @@ function CustomerBooking() {
 
             <div className="form-row">
               <div className="form-group">
-                <label>Start Date & Time</label>
+                <label>One-Way Distance (km)</label>
 
+                <input type="number" name="distance" value={form.distance} onChange={handleChange} placeholder="e.g. 126" required />
+              </div>
+
+              <div className="form-group">
+                <label>Passenger Count</label>
+
+                <input
+                  type="number"
+                  name="passengerCount"
+                  value={form.passengerCount}
+                  onChange={handleChange}
+                  placeholder="e.g. 21"
+                  min="1"
+                  step="1"
+                  required
+                />
+              </div>
+            </div>
+
+            <div className="form-row">
+              <div className="form-group">
+                <label>Start Date & Time</label>
                 <input type="datetime-local" name="startDateTime" value={form.startDateTime} onChange={handleChange} required />
               </div>
 
               <div className="form-group">
                 <label>End Date & Time</label>
-
                 <input type="datetime-local" name="endDateTime" value={form.endDateTime} onChange={handleChange} required />
               </div>
-            </div>
-
-            <div className="form-group">
-              <label>Passenger Count</label>
-
-              <input type="number" name="passengerCount" value={form.passengerCount} onChange={handleChange} min="1" step="1" required />
             </div>
 
             <div className="button-row">
@@ -506,12 +530,18 @@ function CustomerBooking() {
                   <div key={registrationNo} className={`bus-option ${selected ? "selected" : ""}`} onClick={() => selectBus(bus)}>
                     <div className="bus-info">
                       <h3>{registrationNo}</h3>
-
-                      <p>Capacity: {bus.capacity}</p>
-
-                      {bus.notes && <p>{bus.notes}</p>}
+                      <div className="available-bus-detail-row">
+                        <div className="available-bus-detail-item">
+                          <img src={passengerIcon} alt="Passenger Icon" className="icon" />
+                          <span>{bus.passengerCapacity}</span>
+                        </div>
+                        <div className="available-bus-detail-item">
+                          <img src={costIcon} alt="Cost Icon" className="icon" />
+                          <span>{Number(bus.costForPlainRoutes).toFixed(2)} LKR</span>
+                        </div>
+                      </div>
+                      <p>{bus.notes}</p>
                     </div>
-
                     <div className="bus-select">
                       <input type="radio" name="selectedBus" value={registrationNo} checked={selected} onChange={() => selectBus(bus)} />
                     </div>
@@ -525,27 +555,9 @@ function CustomerBooking() {
           </div>
         )}
 
-        {/* SELECTED BUS */}
-
-        {step === 3 && form.busRegistrationNo && (
-          <div className="booking-card">
-            <h2>Selected Bus</h2>
-            <div className="booking-bus-info">
-              <p>Registration Number:</p>
-              <strong>{form.busRegistrationNo}</strong>
-            </div>
-            <div className="button-row">
-              <Button onClick={prevStep} className="secondary-button">
-                Back
-              </Button>
-              <Button onClick={nextStep}>Next</Button>
-            </div>
-          </div>
-        )}
-
         {/* PRICE */}
 
-        {step === 4 && form.busRegistrationNo && (
+        {step === 3 && form.busRegistrationNo && (
           <div className="booking-card price-card">
             <h2>Estimated Cost</h2>
 
@@ -563,11 +575,12 @@ function CustomerBooking() {
           </div>
         )}
 
-        {step === 4 && success && (
+        {step === 3 && success && (
           <div className="booking-card price-card">
             <h2>Booking Sent</h2>
 
-            <p>Booking number: Please remember the booking number for future uses.</p>
+            <p>Please remember the booking number and the contact phone number you entered for future uses.</p>
+
             <div className="price">{bookingNumber && <p>#{bookingNumber}</p>}</div>
 
             <p>It may take up to 12 hours for the owner to review the request. Contact the owner for faster process</p>

@@ -35,6 +35,8 @@ public class BookingResponse {
     private BigDecimal finalPrice;
     private BigDecimal advanceAmount;
 
+    private int distanceKM;
+
     // Status
     private BookingStatus status;
 
@@ -240,5 +242,13 @@ public class BookingResponse {
 
     public void setJourneyID(Integer journeyID) {
         this.journeyID = journeyID;
+    }
+
+    public int getDistanceKM() {
+        return distanceKM;
+    }
+
+    public void setDistanceKM(int distanceKM) {
+        this.distanceKM = distanceKM;
     }
 }

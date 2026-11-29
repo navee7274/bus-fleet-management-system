@@ -23,6 +23,7 @@ INSERT INTO Driver (DriverID, Name, NIC, ContactNo, BaseMonthlySalary, PerTripAl
 ('DRV003', 'Nimal Jayasinghe', '199234567890', '0755566778', 58000.00, 2000.00, 'Night shift preferred', TRUE),
 ('DRV004', 'Saman Kumara', '199045678901', '0786677889', 62000.00, 2200.00, 'On leave occasionally', TRUE);
 
+
 -- BUS table.
 CREATE TABLE Bus(
     BRegistrationNo VARCHAR(20) PRIMARY KEY,
@@ -32,13 +33,17 @@ CREATE TABLE Bus(
     BActive BOOLEAN DEFAULT TRUE NOT NULL,
     BCapacity INT
 );
-SELECT *FROM Bus;
+
+ALTER TABLE Bus ADD COLUMN  BCostMultiplier DECIMAL(3,2) AFTER BCapacity;
+ALTER TABLE Bus ADD COLUMN  BLastOdometerReading INT AFTER BCostMultiplier;
+
+SELECT * FROM Bus;
 
 /*sample queries
 Bus table*/
 INSERT INTO Bus (BRegistrationNo, BPurchaseDate, BPurchasePrice, BCapacity, BNotes, BActive) VALUES
 ('ND-4521', '2020-01-15', 8500000.00, 54, 'Leyland Viking - Main Fleet', TRUE),
-('WP-ND-8890', '2021-06-10', 9200000.00, 49, 'AC Luxury Coach', TRUE),
+('ND-8890', '2021-06-10', 9200000.00, 49, 'AC Luxury Coach', TRUE),
 ('NC-5612', '2019-11-01', 7800000.00, 54, 'Leyland Viking - Long Distance', TRUE),
 ('SP-6701', '2022-03-20', 10500000.00, 42, 'Super Luxury Tourist Bus', TRUE);
 

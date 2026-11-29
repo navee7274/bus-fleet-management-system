@@ -43,9 +43,8 @@ function CustomerFooter() {
 
         <div className="footer-links">
           <h3>Contact</h3>
-          <a href="tel:+94770000000">+94 77 000 0000</a>
+          <a href="tel:+94776726072">+94 77 672 6072</a>
           <a href="mailto:info@tharushatours.com">info@tharushatours.com</a>
-          <Link to="/login">Admin Portal</Link>
         </div>
       </div>
 
