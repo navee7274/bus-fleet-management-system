@@ -64,6 +64,23 @@
   margin-bottom: 20px;
 }
 
+.available-bus-detail-row {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.available-bus-detail-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.available-bus-detail-item img {
+  width: 20px;
+  height: 20px;
+}
+
 .form-row {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -78,7 +95,6 @@
 
 .form-group label {
   margin-bottom: 7px;
-  font-weight: 600;
 }
 
 .button-row {
@@ -88,6 +104,12 @@
 
 .button-row:has(> button:only-child) {
   justify-content: flex-end;
+}
+
+.tracking-inquery-form {
+  display: grid;
+  grid-template-columns: 2fr 3fr;
+  gap: 1rem;
 }
 
 .form-group input {
@@ -196,17 +218,6 @@
   padding: 12px;
   border-radius: 8px;
   margin-bottom: 20px;
-}
-
-@media (max-width: 700px) {
-  .form-row {
-    grid-template-columns: 1fr;
-    gap: 0;
-  }
-
-  .customer-booking-page {
-    padding: 20px 10px;
-  }
 }
 
 /* ================================
@@ -495,6 +506,14 @@
 }
 
 @media (max-width: 700px) {
+  .booking-container {
+    padding: 30px 10px;
+  }
+
+  .booking-card .form-row {
+    grid-template-columns: 1fr;
+  }
+
   .track-booking-container {
     padding: 32px 10px 40px;
   }
@@ -505,7 +524,7 @@
 
   .track-search-card,
   .track-details-card {
-    padding: 20px;
+    padding: 20px 12px;
   }
 
   .track-details-header {
@@ -514,6 +533,11 @@
 
   .track-booking-actions > button {
     flex: 1;
+  }
+
+  .tracking-inquery-form {
+    grid-template-columns: 1fr;
+    gap: 0;
   }
 }
 

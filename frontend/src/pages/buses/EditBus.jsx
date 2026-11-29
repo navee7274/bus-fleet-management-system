@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
+import { useSettings } from "../../context/SettingsContext";
+
 import busService from "../../services/busService";
 import Loading from "../../components/Loading";
 import Button from "../../components/Button";
@@ -9,6 +11,7 @@ function EditBus() {
   const { registrationNo } = useParams();
   const navigate = useNavigate();
 
+  const { settings } = useSettings();
   const [formData, setFormData] = useState(null);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
@@ -29,6 +32,7 @@ function EditBus() {
         capacity: data.capacity,
         notes: data.notes,
         active: data.active,
+        costMultiplier: data.costMultiplier,
       });
     } catch (error) {
       console.error(error);
@@ -50,6 +54,11 @@ function EditBus() {
   const handleSubmit = async (event) => {
     event.preventDefault();
 
+    if (Number(formData.costMultiplier) < 0.5 && Number(formData.costMultiplier) > 100) {
+      setError("Cost multiplier must be between 0.5 and 100");
+      return;
+    }
+
     try {
       setSaving(true);
       setError("");
@@ -60,6 +69,7 @@ function EditBus() {
         capacity: Number(formData.capacity),
         notes: formData.notes,
         active: formData.active,
+        costMultiplier: Number(formData.costMultiplier),
       });
 
       navigate(`/buses/${encodeURIComponent(registrationNo)}`);
@@ -117,10 +127,35 @@ function EditBus() {
           </div>
         </div>
 
-        <div className="form-group">
-          <label>Capacity</label>
-
-          <input type="number" name="capacity" value={formData.capacity} onChange={handleChange} min="1" required />
+        <div className="form-row">
+          <div className="form-group">
+            <label>Capacity</label>
+            <input type="number" name="capacity" value={formData.capacity} onChange={handleChange} min="1" required />
+          </div>
+          <div className="form-group">
+            <label>Cost Multiplier</label>
+            <input
+              type="number"
+              name="costMultiplier"
+              value={formData.costMultiplier}
+              onChange={handleChange}
+              min={0.5}
+              max={100}
+              step={0.1}
+              placeholder="Ex. 0.5, enter 1.0 for the default"
+              required
+            />
+          </div>
+        </div>
+        <div className="form-row">
+          <div className="form-group">
+            <label>C/KM Plain Roads</label>
+            <input type="number" name="plainCostPKM" value={Number(settings.COST_PER_KM_PLAIN * formData.costMultiplier).toFixed(2)} disabled />
+          </div>
+          <div className="form-group">
+            <label>C/KM Hill Roads</label>
+            <input type="number" name="hillCostPKM" value={Number(settings.COST_PER_KM_HILL * formData.costMultiplier).toFixed(2)} disabled />
+          </div>
         </div>
 
         <div className="form-group">

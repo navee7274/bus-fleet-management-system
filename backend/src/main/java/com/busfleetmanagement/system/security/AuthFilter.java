@@ -45,17 +45,16 @@ public class AuthFilter extends OncePerRequestFilter {
         boolean publicPost =
                 "POST".equalsIgnoreCase(request.getMethod())
                         && (
-                        requestURI.equals("/api/bookings")
-                                || requestURI.equals("/api/availability/buses")
-                                || requestURI.equals("/api/availability/drivers")
-                                || requestURI.matches("/api/payments/\\d+/mark")
+                                requestURI.equals("/api/bookings/customer/new-booking")
+                                || requestURI.equals("/api/bookings/customer/available-buses")
                                 || requestURI.equals("/api/payments/notify")
+                                || requestURI.matches("/api/payments/\\d+/mark")
                 );
 
         boolean publicGet =
                 "GET".equalsIgnoreCase(request.getMethod())
                         && (
-                        requestURI.matches("/api/bookings/\\d+")
+                        requestURI.matches("/api/bookings/customer/track-booking")
                                 || requestURI.matches("/api/payments/\\d+")
                                 || requestURI.matches("/api/payments/\\d+/paymentmethod")
                 );

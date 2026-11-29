@@ -65,7 +65,7 @@ function BookingList() {
       {error && <div className="error-message">{error}</div>}
 
       {/* Pending Table */}
-      <h3 class="booking-table-title">Pending</h3>
+      <h3 className="booking-table-title">Pending</h3>
       <BookingTable bookings={pendingBookings} emptyStateMessage="Pending Bookings Will Appear Here" />
 
       {/* Payment Pending Table */}

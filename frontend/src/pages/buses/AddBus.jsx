@@ -14,6 +14,7 @@ function AddBus() {
     capacity: "",
     notes: "",
     active: true,
+    costMultiplier: "",
   });
 
   const [error, setError] = useState("");
@@ -31,6 +32,11 @@ function AddBus() {
   const handleSubmit = async (event) => {
     event.preventDefault();
 
+    if (Number(formData.costMultiplier) < 0.5 && Number(formData.costMultiplier) > 100) {
+      setError("Cost multiplier must be between 0.5 and 100");
+      return;
+    }
+
     try {
       setSaving(true);
       setError("");
@@ -42,11 +48,11 @@ function AddBus() {
         capacity: Number(formData.capacity),
         notes: formData.notes,
         active: formData.active,
+        costMultiplier: Number(formData.costMultiplier),
       });
 
       navigate("/buses");
     } catch (error) {
-      console.error(error);
       setError(error.response?.data?.message || "Failed to create bus.");
     } finally {
       setSaving(false);
@@ -74,7 +80,7 @@ function AddBus() {
               name="bRegistrationNo"
               value={formData.bRegistrationNo}
               onChange={handleChange}
-              placeholder="WP CAA-1234"
+              placeholder="Ex. NA-1234"
               maxLength="20"
               required
             />
@@ -98,21 +104,29 @@ function AddBus() {
               onChange={handleChange}
               min="0"
               step="0.01"
-              placeholder="0.00"
+              placeholder="Ex. 10000000.00"
               required
             />
           </div>
 
           <div className="form-group">
-            <label>Capacity</label>
+            <label>Passenger Capacity</label>
+            <input type="number" name="capacity" value={formData.capacity} onChange={handleChange} min="1" placeholder="Ex. 52" required />
+          </div>
+        </div>
 
+        <div className="form-row">
+          <div className="form-group">
+            <label>Cost Multiplier</label>
             <input
               type="number"
-              name="capacity"
-              value={formData.capacity}
+              name="costMultiplier"
+              value={formData.costMultiplier}
               onChange={handleChange}
-              min="1"
-              placeholder="Number of passengers"
+              min={0.5}
+              max={100}
+              step={0.1}
+              placeholder="Ex. 0.5, enter 1.0 for the default"
               required
             />
           </div>

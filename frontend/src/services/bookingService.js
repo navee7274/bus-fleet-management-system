@@ -52,6 +52,10 @@ const bookingService = {
     return response.data;
   },
 
+  getAvailableDrivers: (availabilityRequest) => {
+    return api.post("/availability/drivers", availabilityRequest);
+  },
+
   update: async (id, booking) => {
     const response = await api.put(`/bookings/${id}`, booking);
     return response.data;
@@ -60,15 +64,19 @@ const bookingService = {
   // CUSTOMER BOOKING SERVICE METHODS
 
   getAvailableBuses: (availabilityRequest) => {
-    return api.post("/availability/buses", availabilityRequest);
-  },
-
-  getAvailableDrivers: (availabilityRequest) => {
-    return api.post("/availability/drivers", availabilityRequest);
+    return api.post("/bookings/customer/available-buses", availabilityRequest);
   },
 
   createBooking: (bookingData) => {
-    return api.post("/bookings", bookingData);
+    return api.post("/bookings/customer/new-booking", bookingData);
+  },
+
+  trackBooking: async (trackingQuery) => {
+    const response = await api.get("/bookings/customer/track-booking", {
+      params: trackingQuery,
+    });
+
+    return response.data;
   },
 
   getPaymentData: async (bookingId) => {

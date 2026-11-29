@@ -20,33 +20,43 @@
   z-index: 100;
 }
 
-.navbar-brand {
-  font-size: 20px;
-  font-weight: 700;
-  color: #111827;
-}
-
-.navbar-user {
+.navbar-date,
+.navbar-fuel {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 14px;
+  font-size: 15px;
+  font-weight: 400;
+  color: #3b3b3b;
+}
+
+.navbar-buttons {
+  display: flex;
+  align-items: center;
+  gap: 24px;
 
   color: #374151;
   font-size: 14px;
 }
 
-.navbar-user button {
+.navbar-button {
   border: none;
   background: transparent;
-
-  color: #dc2626;
   font-weight: 600;
-
   cursor: pointer;
 }
 
-.navbar-user button:hover {
-  color: #b91c1c;
+.navbar-button img,
+.navbar-date img,
+.navbar-fuel img {
+  width: 20px;
+  height: 20px;
+}
+
+.navbar-status {
+  display: flex;
+  align-items: center;
+  gap: 20px;
 }
 
 /* =========================================
@@ -334,7 +344,7 @@
     padding: 0 16px;
   }
 
-  .navbar-brand {
+  .navbar-date {
     font-size: 17px;
   }
 }

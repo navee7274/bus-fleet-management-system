@@ -11,6 +11,7 @@ public class BusRequest {
     private Integer capacity;
     private String notes;
     private boolean active;
+    private BigDecimal costMultiplier;
 
     public String getBusRegistrationNo() {
         return busRegistrationNo;
@@ -59,4 +60,8 @@ public class BusRequest {
     public void setActive(boolean active) {
         this.active = active;
     }
+
+    public BigDecimal getCostMultiplier() {return costMultiplier;}
+
+    public void setCostMultiplier(BigDecimal costMultiplier) {this.costMultiplier = costMultiplier;}
 }

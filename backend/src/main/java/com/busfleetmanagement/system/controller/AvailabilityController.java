@@ -1,6 +1,7 @@
 package com.busfleetmanagement.system.controller;
 
 import com.busfleetmanagement.system.dto.BusAvailabilityRequest;
+import com.busfleetmanagement.system.dto.BusAvailabilityResponse;
 import com.busfleetmanagement.system.entity.Bus;
 import com.busfleetmanagement.system.entity.Driver;
 import com.busfleetmanagement.system.service.AvailabilityService;
@@ -8,6 +9,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @RestController

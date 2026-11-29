@@ -13,6 +13,7 @@ function TrackBooking() {
   const navigate = useNavigate();
 
   const [bookingNumber, setBookingNumber] = useState("");
+  const [bookingPhoneNumber, setBookingPhoneNumber] = useState("");
   const [booking, setBooking] = useState(null);
   const [paymentMethod, setPaymentMethod] = useState("");
   const [paymentStatus, setPaymentStatus] = useState("");
@@ -28,12 +29,22 @@ function TrackBooking() {
       return;
     }
 
+    if (!/^0\d{9}$/.test(bookingPhoneNumber)) {
+      setError("Enter a valid 10-digit phone number.");
+      return;
+    }
+
     setLoading(true);
     setError("");
     setBooking(null);
 
+    const trackingQuery = {
+      bookingId: bookingNumber.trim(),
+      bookingContactNumber: bookingPhoneNumber,
+    };
+
     try {
-      const response = await bookingService.getById(bookingNumber.trim());
+      const response = await bookingService.trackBooking(trackingQuery);
 
       const bookingData = response?.booking ?? response;
       setBooking(bookingData);
@@ -217,23 +228,35 @@ function TrackBooking() {
               <h2>Find a booking</h2>
               <p className="track-booking-description">Enter the booking ID from your confirmation.</p>
 
-              <form onSubmit={trackBooking}>
-                <div className="form-group">
-                  <label htmlFor="booking-number">Booking ID</label>
-                  <input
-                    id="booking-number"
-                    type="number"
-                    min="1"
-                    value={bookingNumber}
-                    onChange={(e) => setBookingNumber(e.target.value)}
-                    placeholder="Enter booking ID"
-                    required
-                  />
+              <form>
+                <div className="tracking-inquery-form">
+                  <div className="form-group">
+                    <label htmlFor="booking-number">Booking ID</label>
+                    <input
+                      id="booking-number"
+                      type="text"
+                      inputmode="numeric"
+                      pattern="[0-9]*"
+                      value={bookingNumber}
+                      onChange={(e) => setBookingNumber(e.target.value)}
+                      placeholder="e.g. 1242"
+                      required
+                    />
+                  </div>
+                  <div className="form-group">
+                    <label htmlFor="phone-number">Booking phone number</label>
+                    <input
+                      id="phone-number"
+                      type="tel"
+                      onChange={(e) => setBookingPhoneNumber(e.target.value)}
+                      placeholder="e.g. 0771234567"
+                      pattern="0[0-9]{9}"
+                      maxLength={10}
+                      required
+                    />
+                  </div>
                 </div>
                 <div className="button-row">
-                  <Button onClick={handleCancel} className="secondary-button">
-                    Cancel
-                  </Button>
                   <Button onClick={trackBooking} disabled={loading}>
                     {loading ? "Searching..." : "Track"}
                   </Button>
@@ -269,7 +292,7 @@ function TrackBooking() {
                     ))}
                   </div>
                   {booking.status == "PAYMENT_PENDING" && paymentMethod == "Bank Transfer" ? (
-                    <div class="bank-transfer-details">
+                    <div className="bank-transfer-details">
                       <h3>Bank Transfer Instructions</h3>
                       <p>Transfer the advance payment to the bank account below. </p>
                       <br />
@@ -281,7 +304,7 @@ function TrackBooking() {
                       <p>Amount: {formatPrice(booking.advanceAmount)}</p>
                       <p>Payment Reference: BOOKING-{booking.bookingID}</p>
                       <br />
-                      <p class="notice">Please include this payment reference when making your bank transfer to help us verify your payment.</p>
+                      <p className="notice">Please include this payment reference when making your bank transfer to help us verify your payment.</p>
                       <br />
                       <p>
                         Once you've completed the transfer, click <strong>Submit Payment Confirmation</strong> so we can verify your payment.

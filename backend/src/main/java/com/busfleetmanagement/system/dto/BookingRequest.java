@@ -8,6 +8,7 @@ import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 public class BookingRequest {
@@ -75,6 +76,12 @@ public class BookingRequest {
     @NotBlank
     @Size(max = 20)
     private String busRegistrationNo;
+
+    @NotNull
+    private String estimatedCost;
+
+    @NotNull
+    private int distanceKM;
 
 
     // =========================
@@ -175,5 +182,21 @@ public class BookingRequest {
 
     public void setBusRegistrationNo(String busRegistrationNo) {
         this.busRegistrationNo = busRegistrationNo;
+    }
+
+    public String getEstimatedCost() {
+        return estimatedCost;
+    }
+
+    public void setEstimatedCost(String estimatedCost) {
+        this.estimatedCost = estimatedCost;
+    }
+
+    public int getDistanceKM() {
+        return distanceKM;
+    }
+
+    public void setDistanceKM(int distanceKM) {
+        this.distanceKM = distanceKM;
     }
 }

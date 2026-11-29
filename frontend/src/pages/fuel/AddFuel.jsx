@@ -1,16 +1,18 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { useSettings } from "../../context/SettingsContext";
 import Button from "../../components/Button";
 import fuelService from "../../services/fuelService";
 import "../../styles/Fuel.css";
 
 function AddFuel() {
   const navigate = useNavigate();
+  const { settings } = useSettings();
 
   const [formData, setFormData] = useState({
     fDate: "",
     busRegistrationNo: "",
-    fPrice: "",
+    fPrice: settings.AUTO_DIESEL_PRICE,
     fLitersfilled: "",
     fCost: "",
   });
@@ -81,11 +83,6 @@ function AddFuel() {
         {/* Date + Bus */}
         <div className="form-row">
           <div className="form-group">
-            <label>Fuel Date</label>
-            <input type="date" name="fDate" value={formData.fDate} onChange={handleChange} required />
-          </div>
-
-          <div className="form-group">
             <label>Bus Registration No</label>
             <input
               type="text"
@@ -97,27 +94,42 @@ function AddFuel() {
               required
             />
           </div>
+
+          <div className="form-group">
+            <label>Total Cost (Rs.)</label>
+            <input type="number" name="fCost" value={formData.fCost} onChange={handleChange} min="0.01" step="0.01" placeholder="29600.00" required />
+          </div>
         </div>
 
-        {/* Price + Liters */}
+        <div className="form-group">
+          <label>Fuel Date</label>
+          <input type="date" name="fDate" value={formData.fDate} onChange={handleChange} required />
+        </div>
+
         {/* Price + Liters */}
         <div className="form-row">
           <div className="form-group">
             <label>Price per Liter (Rs.)</label>
-            <input type="number" name="fPrice" value={formData.fPrice} onChange={handleChange} min="0.01" step="0.01" placeholder="370.00" required />
+            <input
+              type="number"
+              name="fPrice"
+              value={formData.fPrice}
+              onChange={handleChange}
+              min="0.01"
+              step="0.01"
+              placeholder="370.00"
+              required
+              disabled
+            />
           </div>
 
           <div className="form-group">
             <label>Liters Filled (L)</label>
-            <input type="number" name="fLitersfilled" value={formData.fLitersfilled} readOnly />
+            <input type="number" name="fLitersfilled" value={formData.fLitersfilled} disabled />
           </div>
         </div>
 
         {/* Total Cost */}
-        <div className="form-group">
-          <label>Total Cost (Rs.)</label>
-          <input type="number" name="fCost" value={formData.fCost} onChange={handleChange} min="0.01" step="0.01" placeholder="29600.00" required />
-        </div>
 
         {/* Buttons */}
         <div className="form-actions">

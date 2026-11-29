@@ -1,5 +1,6 @@
 package com.busfleetmanagement.system.dto;
 
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 public class BusAvailabilityRequest {
@@ -7,6 +8,7 @@ public class BusAvailabilityRequest {
     private LocalDateTime startDateTime;
     private LocalDateTime endDateTime;
     private int passengerCount;
+    private BigDecimal distance;
 
     public BusAvailabilityRequest() {
     }
@@ -33,5 +35,13 @@ public class BusAvailabilityRequest {
 
     public void setPassengerCount(int passengerCount) {
         this.passengerCount = passengerCount;
+    }
+
+    public BigDecimal getDistance() {
+        return distance;
+    }
+
+    public void setDistance(BigDecimal distance) {
+        this.distance = distance;
     }
 }

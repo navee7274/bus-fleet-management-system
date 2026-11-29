@@ -42,6 +42,7 @@ public class  BusService {
         existingRecord.setCapacity(bus.getCapacity());
         existingRecord.setNotes(bus.getNotes());
         existingRecord.setActive(bus.isActive());
+        existingRecord.setCostMultiplier(bus.getCostMultiplier());
 
         return BusRepository.save(existingRecord);
 
